@@ -66,4 +66,11 @@ IEX_Battery_Research/
 ## Implemented Forecasting Models
 
 - **ARIMA (`src/arima_model.py`):** Resamples 15-minute IEX MCP data to daily average MCP, applies an 80:20 chronological train-test split, and fits an `ARIMA(2, 1, 2)` baseline model. Evaluates MAE, RMSE, and $R^2$, saving forecasts to `results/arima_predictions.csv` and visualization to `results/arima_actual_vs_predicted.png`.
-- **Random Forest (`src/random_forest_model.py`, `src/evaluate_random_forest.py`):** Trains and evaluates a Random Forest regressor for MCP forecasting, saving predictions to `results/random_forest_predictions.csv` and visualization to `results/random_forest_actual_vs_predicted.png`.
+- **Random Forest (`src/random_forest_model.py`, `src/evaluate_random_forest.py`):** Trains and evaluates a Random Forest regressor for 15-minute MCP forecasting, saving predictions to `results/random_forest_predictions.csv` and visualization to `results/random_forest_actual_vs_predicted.png`.
+
+### Model Evaluation Results
+
+| Model | Granularity | Test Samples | MAE (Rs/MWh) | RMSE (Rs/MWh) | R² Score |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| **ARIMA (2, 1, 2)** | Daily Average MCP | 649 | 1141.72 | 1467.10 | -0.0074 |
+| **Random Forest** | 15-Minute MCP | 46,584 | 405.77 | 858.52 | 0.9264 |

@@ -12,7 +12,7 @@ To address this, the project introduces a **Predictive Safety Shield** that sits
 Historical IEX Data (Timestamp, MCP, Market Features)
         │
         ▼
-Price Forecasting Model (e.g., Random Forest / XGBoost / LSTM)
+Price Forecasting Model (e.g., ARIMA / Random Forest / XGBoost / LSTM)
         │
         ▼
 RL Agent (Charge / Hold / Discharge)
@@ -41,7 +41,7 @@ The project addresses two primary objectives simultaneously:
    - Maintain the BESS strictly within safe operating limits (minimum/maximum SoC, charging/discharging power limits, and efficiency/degradation considerations) by intercepting and correcting unsafe RL actions before execution.
 
 ### Supporting Technical Objectives
-- **IEX Data Pipeline & Price Forecasting:** Collect, clean, merge, and analyze historical IEX Day-Ahead Market (DAM) data (`2018–2026`), and build forecasting models (starting with Random Forest) to predict future MCP.
+- **IEX Data Pipeline & Price Forecasting:** Collect, clean, merge, and analyze historical IEX Day-Ahead Market (DAM) data (`2018–2026`), and build forecasting models (starting with ARIMA and Random Forest) to predict future MCP.
 - **Simulated BESS Environment:** Model realistic battery dynamics (capacity, SoC bounds, power limits, and charging/discharging efficiency) for RL training and evaluation.
 - **RL Policy & Safety Shield Integration:** Train an RL agent (e.g., PPO/SAC) informed by market prices and forecasts, coupled with the Predictive Safety Shield.
 - **Comparative Evaluation:** Benchmark the proposed **Price Forecast + RL + Predictive Safety Shield** pipeline against Rule-Based Control, Forecasting + Rule-Based Control, Standard RL, and reactive Safe RL across both economic metrics (profit, revenue, charging cost) and safety metrics (SoC violations, unsafe actions, shield interventions).
@@ -55,8 +55,15 @@ IEX_Battery_Research/
 ├── data/
 │   ├── raw/                  # Raw IEX DAM Excel datasets (2018–2026)
 │   └── processed/            # Cleaned and merged CSV dataset
-├── src/                      # Data inspection, cleaning, EDA, and Random Forest MCP forecasting scripts
+├── src/                      # Data inspection, cleaning, EDA, and MCP forecasting scripts (ARIMA, Random Forest)
 ├── models/                   # Trained model artifacts (excluded from Git if >100 MB)
 ├── results/                  # Evaluation plots and prediction outputs
 └── README.md
 ```
+
+---
+
+## Implemented Forecasting Models
+
+- **ARIMA (`src/arima_model.py`):** Resamples 15-minute IEX MCP data to daily average MCP, applies an 80:20 chronological train-test split, and fits an `ARIMA(2, 1, 2)` baseline model. Evaluates MAE, RMSE, and $R^2$, saving forecasts to `results/arima_predictions.csv` and visualization to `results/arima_actual_vs_predicted.png`.
+- **Random Forest (`src/random_forest_model.py`, `src/evaluate_random_forest.py`):** Trains and evaluates a Random Forest regressor for MCP forecasting, saving predictions to `results/random_forest_predictions.csv` and visualization to `results/random_forest_actual_vs_predicted.png`.

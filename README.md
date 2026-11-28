@@ -55,7 +55,7 @@ IEX_Battery_Research/
 ├── data/
 │   ├── raw/                  # Raw IEX DAM Excel datasets (2018–2026)
 │   └── processed/            # Cleaned and merged CSV dataset
-├── src/                      # Data inspection, cleaning, EDA, and MCP forecasting scripts (ARIMA, Random Forest)
+├── src/                      # Data inspection, cleaning, EDA, time series analysis, and MCP forecasting scripts (ARIMA, Random Forest)
 ├── models/                   # Trained model artifacts (excluded from Git if >100 MB)
 ├── results/                  # Evaluation plots and prediction outputs
 └── README.md
@@ -74,3 +74,25 @@ IEX_Battery_Research/
 | :--- | :--- | ---: | ---: | ---: | ---: |
 | **ARIMA (2, 1, 2)** | Daily Average MCP | 649 | 1141.72 | 1467.10 | -0.0074 |
 | **Random Forest** | 15-Minute MCP | 46,584 | 405.77 | 858.52 | 0.9264 |
+
+---
+
+## Time Series Analysis (`src/time_series_analysis.py`)
+
+Analyzes the historical IEX Market Clearing Price (MCP) series across trend, seasonality, stationarity, and autocorrelation:
+- **Trend Analysis:** Daily average MCP with a 30-day rolling average (`results/tsa_trend_analysis.png`).
+- **Seasonal Decomposition:** Additive decomposition on 2025 15-minute data with a daily period of 96 intervals (`results/tsa_seasonal_decomposition.png`).
+- **Stationarity Test (ADF):** Augmented Dickey-Fuller test on daily average MCP (`results/tsa_statistical_summary.csv`).
+- **ACF & PACF Analysis:** Autocorrelation and partial autocorrelation up to 60 lags (`results/tsa_acf_pacf.png`).
+
+### Statistical Summary
+
+| Metric | Value |
+| :--- | ---: |
+| **Total 15-minute records** | 311,232 |
+| **Daily observations** | 3,242 |
+| **ADF Statistic** | -5.2289 |
+| **ADF p-value** | 7.67e-06 |
+| **ADF Used Lags** | 29 |
+| **ADF Observations** | 3,212 |
+| **Stationarity Conclusion** | Stationary ($p < 0.05$, reject null hypothesis) |

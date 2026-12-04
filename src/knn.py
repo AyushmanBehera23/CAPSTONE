@@ -114,7 +114,7 @@ plt.legend()
 save_plot("actual_vs_predicted.png", "Actual vs Predicted Electricity Prices", "Test Samples", "MCP (Rs/MWh)")
 
 plt.figure(figsize=(10, 5))
-sns.histplot(y_test.values - y_pred, bins=50, kde=True)
+sns.histplot(y_test.values - y_pred, bins=50, kde=True) 
 save_plot("residual_distribution.png", "Prediction Error Distribution", "Residual (Actual - Predicted)", "Frequency")
 
 print(f"Train: {len(X_train)} | Test: {len(X_test)}")

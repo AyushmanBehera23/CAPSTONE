@@ -57,7 +57,7 @@ df["Hour_Cos"] = np.cos(2 * np.pi * df["Hour"] / 24)
 df["Month_Sin"] = np.sin(2 * np.pi * df["Month"] / 12)
 df["Month_Cos"] = np.cos(2 * np.pi * df["Month"] / 12)
 
-lag_steps = [1, 4, 96]  # 15-min, 1-hour, and 24-hour (1-day) lags
+lag_steps = [1, 4, 96, 672]  # 15-min, 1-hour, 24-hour (1-day), and 7-day (1-week) lags
 lag_features = []
 for lag in lag_steps:
     col = f"MCP_Lag_{lag}"

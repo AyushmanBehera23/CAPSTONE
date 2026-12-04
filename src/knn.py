@@ -1,6 +1,6 @@
 # ============================================================
 # KNN REGRESSION - ELECTRICITY PRICE PREDICTION
-# Dataset: IEX_COMBINED_2018_2026.csv | Target: MCP (Rs/MWh)
+# Dataset: IEX_COMBINED_2018_2026.csv | Target: MCP 
 # ============================================================
 
 import os
@@ -64,6 +64,9 @@ for lag in lag_steps:
     df[col] = df["MCP (Rs/MWh)"].shift(lag)
     lag_features.append(col)
 
+# Target: MCP value of the next 15-minute interval
+df["Target_MCP"] = df["MCP (Rs/MWh)"].shift(-1)
+
 df = df.dropna().reset_index(drop=True)
 
 # EDA plots (distribution & boxplots)
@@ -86,9 +89,9 @@ plt.xticks(rotation=15)
 save_plot("features_boxplot.png", "Boxplot of Market Volume Features", ylabel="Volume (MW)")
 
 # Features, target & chronological split
-features = volume_features + lag_features + ["Hour_Sin", "Hour_Cos", "Month_Sin", "Month_Cos", "DayOfWeek"]
+features = volume_features + ["MCP (Rs/MWh)"] + lag_features + ["Hour_Sin", "Hour_Cos", "Month_Sin", "Month_Cos", "DayOfWeek"]
 X = df[features]
-y = df["MCP (Rs/MWh)"]
+y = df["Target_MCP"]
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, shuffle=False)
 
